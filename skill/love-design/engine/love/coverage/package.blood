@@ -1,0 +1,1 @@
+Package { name: "coverage", src: ".", caps: [], ffi: Ffi { symbols: ["distinct","state_ok","compare_run"] } }

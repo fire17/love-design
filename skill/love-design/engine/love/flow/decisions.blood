@@ -1,0 +1,73 @@
+namespace flow
+
+// Multi-platform interaction kernel. Invalid requests leave state unchanged.
+priv fn place(i: i32) -> i32 {
+    if i < 0 || i >= 6 { return 0 }
+    let v: i32 = 1
+    let n: i32 = 0
+    while n < i { v = v * 2
+    n = n + 1 }
+    v
+}
+@export("limit_count")
+pub fn limit_count(q: i32, lo: i32, hi: i32) -> i32 {
+    if lo < 1 || hi > 999 || hi < lo { return 0 }
+    if q < lo { lo } else if q > hi { hi } else { q }
+}
+@export("order_total")
+pub fn order_total(q: i32, price: i32) -> i32 {
+    if q < 1 || q > 999 || price < 0 || price > 1000000 { return -1 }
+    q * price
+}
+@export("can_change")
+pub fn can_change(mask: i32, index: i32, count: i32) -> i32 {
+    let p = place(index)
+    if p == 0 || index >= count || count > 6 || mask < 0 || mask > 63 { return 0 }
+    if mask / p % 2 == 0 { 1 } else { 0 }
+}
+@export("mark_done")
+pub fn mark_done(mask: i32, i: i32, count: i32) -> i32 {
+    if can_change(mask,i,count) == 1 { mask + place(i) } else { mask }
+}
+@export("mark_open")
+pub fn mark_open(mask: i32, i: i32, count: i32) -> i32 {
+    if mask < 0 || mask > 63 || count > 6 || i < 0 || i >= count { return mask }
+    if can_change(mask,i,count) == 0 { mask - place(i) } else { mask }
+}
+@export("next_item")
+pub fn next_item(mask: i32, count: i32) -> i32 {
+    if count < 1 || count > 6 { return -1 }
+    let i: i32 = 0
+    while i < count { if can_change(mask,i,count) == 1 { return i }
+    i = i + 1 }
+    -1
+}
+@export("finished_count")
+pub fn finished_count(mask: i32, count: i32) -> i32 {
+    if count < 1 || count > 6 || mask < 0 || mask > 63 { return -1 }
+    let i: i32 = 0
+    let n: i32 = 0
+    while i < count {
+        n = n + 1 - can_change(mask,i,count)
+        i = i + 1
+    }
+    n
+}
+// Wide, compact, or stacked. Wide decision panels need room for content.
+@export("pick_layout")
+pub fn pick_layout(width: i32, count: i32, longest: i32) -> i32 {
+    if width < 610 { return 0 }
+    if width < 790 || count >= 5 || longest > 26 { 1 } else { 2 }
+}
+@export("wave")
+pub fn wave(i: i32, key: i32) -> i32 {
+    if i < 0 || i > 999 || key < 0 || key > 6 {return 1}
+    let n = (i + 5) * (key + 11)
+    let h = (n * n / 7 + i * 17) % 59
+    if key == 0 && i % 17 < 3 { 96 } else { (h + 21) * (7 - key) / 7 }
+}
+@export("qualifies")
+pub fn qualifies(passed: i32, other_passed: i32, margin: i32, tokens_saved: i32, seconds_saved: i32) -> i32 {
+    if passed != 1 || other_passed != 1 || margin <= 0 { return 0 }
+    if tokens_saved >= 20 && seconds_saved >= 20 { 1 } else { 0 }
+}

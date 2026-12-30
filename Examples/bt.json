@@ -1,0 +1,21 @@
+{
+  "kind": "queue",
+  "name": "Soundcheck",
+  "section": "Recording preflight",
+  "title": "Check inputs",
+  "action": "Mark resolved",
+  "finish": "All clear. Record a test take.",
+  "unit": "issues",
+  "min": 1,
+  "max": 9,
+  "count": 4,
+  "selected": 0,
+  "motif": "signal",
+  "palette": "ink",
+  "rows": [
+    ["Input clipping", "Vocal 01", "+3 dB", 0, "Lower preamp gain until loud notes peak near -12 dB.", "D94832"],
+    ["Monitor bleed", "Room L", "-32 dB", 0, "Mute the speakers and check Room L on headphones.", "B87714"],
+    ["Low signal", "Piano", "-48 dB", 0, "Raise preamp gain until strong chords peak near -12 dB.", "2875B7"],
+    ["Intermittent sync loss", "Timecode B", "12 ms drift", 0, "Reseat the sync cable and verify a steady lock.", "7662B4"]
+  ]
+}

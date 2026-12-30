@@ -1,0 +1,55 @@
+namespace taste
+
+// Return value to retention at 100%, reconsider at 50%, remove at 0%.
+// Inputs are votes on a 0..10 scale and area as a percentage of the viewport.
+priv fn cap(n: i32, high: i32) -> i32 {
+    if n < 0 { 0 } else if n > high { high } else { n }
+}
+
+@export("space_score")
+pub fn space_score(need: i32, risk: i32, frequency: i32, area: i32, competing: i32) -> i32 {
+    if risk >= 9 { return 100 }
+    let benefit = cap(need,10) * 5 + cap(risk,10) * 3 + cap(frequency,10) * 2
+    cap(benefit - cap(area,100) / 2 - cap(competing,10) * 2, 100)
+}
+
+// A profile declares the relative need of the current task and technique
+// for information density, novelty, and motion. Prior is expert judgement.
+@export("fit_score")
+pub fn fit_score(prior: i32, density: i32, novelty: i32, motion: i32, affinity: i32, history: i32) -> i32 {
+    let mismatch = cap(density,10) * 3 + cap(novelty,10) * 2 + cap(motion,10) * 2
+    let boost = cap(history,20) - 10
+    cap(cap(prior,80) + cap(affinity,20) + boost - mismatch,100)
+}
+
+// Bounded signed adjustment. expected = model preference 0..100.
+// Human and reviewer histories are passed separately by the application.
+@export("adjust")
+pub fn adjust(previous: i32, expected: i32, vote: i32, strength: i32) -> i32 {
+    let residual = cap(vote,100) - cap(expected,100)
+    cap(cap(previous,20) + residual * cap(strength,8) / 100,20)
+}
+
+@export("accept_change")
+pub fn accept_change(before: i32, after: i32, passes: i32, time_ok: i32, tokens_ok: i32) -> i32 {
+    if passes == 1 && time_ok == 1 && tokens_ok == 1 && after > before { 1 } else { 0 }
+}
+
+// The catalog profiles are emitted from our own recipe table by generate.py.
+priv fn delta(a: i32, b: i32) -> i32 {
+    if a > b { a - b } else { b - a }
+}
+
+@export("advice")
+pub fn advice(rating: i32, danger: i32) -> i32 {
+    if danger >= 9 { 3 } else if rating >= 58 { 2 } else if rating >= 30 { 1 } else { 0 }
+}
+
+@export("learn_weight")
+pub fn learn_weight(prior: i32, chosen: i32, decisive: i32) -> i32 {
+    let w = cap(prior,20)
+    let expected = (100 * w + (w + 10) / 2) / (w + 10)
+    let target = if chosen == 1 { 100 } else { 35 }
+    let rate = if decisive == 1 { 7 } else { 4 }
+    adjust(w,expected,target,rate)
+}

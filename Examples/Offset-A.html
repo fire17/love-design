@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFSET — Independent Graphic Arts Festival</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171714;--paper:#f8f7f1;--hair:#b7b6ad}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px Arial,Helvetica,sans-serif}
+button{cursor:pointer;background:transparent;color:inherit;font:inherit;padding:0;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #306aff;outline-offset:3px}
+button:active{transform:translateY(1px)}
+svg{display:block;flex:none;width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:92%;max-width:1300px;margin:auto}
+header,nav,.brand,.heading,.meta,.pair,.tag,.pill,.tab,.info,.actions,.planned{display:flex;align-items:center}
+header{height:clamp(82px,12vh,108px);justify-content:space-between;border-bottom:1.5px solid}
+.brand{gap:14px}
+.word{display:flex;align-items:center;font-size:clamp(38px,4.2vw,60px);font-weight:1000;line-height:1;letter-spacing:-.083em;-webkit-text-stroke:.022em}
+.star{width:.88em;height:.88em;margin-right:.12em;stroke:none;fill:currentColor}
+.sub{font-size:13px;font-weight:600;letter-spacing:-.03em;line-height:1.02}
+nav{gap:6px}
+.tab{gap:9px;justify-content:center;border-radius:30px;padding:0 20px;height:42px;font-weight:600;font-size:15px;letter-spacing:-.025em;border:1px solid var(--ink)}
+.tab[aria-pressed=true],.pill,.option[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.tab[aria-pressed=false]:hover,.round:hover,.ghost:hover{background:#deddd5}
+#count{display:grid;place-items:center;border-radius:100%;height:21px;min-width:21px;font-size:12px;background:var(--ink);color:var(--paper)}
+[aria-pressed=true] #count{background:var(--paper);color:var(--ink)}
+.hero{display:grid;grid-template-columns:52% 1fr;gap:5%;align-items:center;margin:clamp(26px,4vh,45px) auto clamp(28px,4.8vh,58px)}
+#poster{width:100%;height:clamp(374px,54.5vh,560px);object-fit:cover;display:block;background:#eee9da;max-height:45vw}
+.hero article{padding-right:min(2vw,25px)}
+.meta{justify-content:space-between}
+.mono{font:600 13px/1.2 'Courier New',monospace;letter-spacing:.055em;text-transform:uppercase}
+.tag{gap:9px}
+#spot{height:13px;width:13px;border-radius:100%}
+#number{color:#62625b;letter-spacing:.02em}
+h1{font-size:clamp(55px,7.9vw,108px);line-height:1.03;letter-spacing:-.081em;margin:18px 0 12px -.048em;font-weight:700}
+#name[data-show="1"]{font-size:clamp(47px,6.9vw,94px)}
+#name[data-show="2"]{font-size:min(5.2vw,73px);line-height:.97;text-wrap:balance}
+#desc{font-size:clamp(17px,1.65vw,22px);line-height:1.43;letter-spacing:-.018em;color:#42423c;max-width:36ch}
+.info{gap:18px;margin:26px 0 30px}
+.pair{font-size:17px;font-weight:600;letter-spacing:-.025em;gap:8px}
+.pair+.pair{border-left:1px solid var(--hair);padding-left:18px}
+.pill,.ghost{border-radius:50px;padding:0 24px;height:54px;font-size:17px;letter-spacing:-.02em;font-weight:600;justify-content:center;gap:18px}
+.pill svg{width:23px;height:23px}
+.pill:hover{background:#393933}
+#toggle{min-width:185px;justify-content:space-between}
+#toggle[aria-pressed=true]{color:var(--ink);background:none;border:1px solid}
+#toggle[aria-pressed=true]:hover{background:#edece5}
+.heading{gap:9px;margin-bottom:15px}
+.heading:after{content:'';height:1px;background:var(--hair);flex:1;margin:0 8px;order:1}
+h2{font-size:clamp(26px,2.6vw,37px);line-height:1.1;letter-spacing:-.055em}
+.round{display:grid;place-items:center;border:1px solid;width:37px;height:37px;border-radius:50%;order:2}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:26px}
+.option{display:flex;align-items:center;text-align:left;gap:16px;position:relative;border:1px solid var(--hair);padding:10px;border-radius:5px;transition:background .15s}
+.option:hover{border-color:var(--ink)}
+.option img{width:clamp(66px,7vw,92px);aspect-ratio:1;object-fit:cover}
+.time{font:500 14px/1.3 'Courier New',monospace;letter-spacing:-.035em}
+.title{display:block;font-weight:700;font-size:clamp(20px,2.1vw,29px);letter-spacing:-.05em;margin-top:5px;line-height:1.06}
+#opt2 .title{white-space:normal;text-wrap:balance;font-size:min(1.85vw,25px)}
+.saved{position:absolute;right:15px;top:15px;fill:currentColor;width:16px;height:16px;stroke-width:1}
+#agenda{padding:clamp(32px,6vh,80px) 0}
+#agenda h1{margin-top:12px;margin-bottom:32px}
+.planned{border-top:1px solid var(--hair);padding:20px 0;gap:24px}
+.planned:last-child{border-bottom:1px solid var(--hair)}
+.planned img{width:126px;height:96px;object-fit:cover}
+.planned button:first-of-type{text-align:left;min-width:0}
+.planned .ghost{flex:none}
+.planned button:first-of-type:hover .title{text-decoration:underline}
+.planned .title{font-size:30px}
+.planned .ghost{margin-left:auto}
+.ghost{border:1px solid;height:44px;font-size:15px;padding:0 20px}
+#empty{display:flex;flex-direction:column;align-items:center;text-align:center;border-top:1px solid var(--hair);gap:14px;padding-top:7vh}
+#empty p,dialog p{color:#50504c;line-height:1.45}
+.stack{margin:10px 0 30px;display:flex;justify-content:center}
+.stack img{width:98px;height:120px;object-fit:cover;border:4px solid var(--paper);margin:0 -19px;transform:rotate(-15deg)}
+.stack img:nth-child(2){transform:translateY(-14px)}
+.stack img:last-child{transform:rotate(15deg)}
+#empty button{margin-top:10px}
+dialog{padding:30px;width:min(92%,440px);background:var(--paper);color:var(--ink);border:1px solid;border-radius:8px}
+dialog::backdrop{background:#16161099}
+dialog h2{font-size:34px;margin:12px 0}
+.actions{margin-top:25px;gap:10px;flex-wrap:wrap}
+.actions button{font-size:15px;height:44px;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+.hero{grid-template-columns:49% 1fr;gap:4%}
+.hero article{padding:0}
+#poster{max-height:none}
+.option{gap:9px;padding:8px}
+.saved{right:6px;top:6px;width:13px}
+.options{gap:9px}
+.time{font-size:13px}
+.pair{font-size:15px}
+.info{gap:11px}
+.pair+.pair{padding-left:11px}
+.sub{display:none}
+}
+@media(max-width:740px){
+.wrap{width:calc(100% - 36px)}
+header{height:66px}
+.word{font-size:clamp(24px,7.9vw,36px)}
+.tab{font-size:13px;padding:0 13px;height:35px;gap:6px}
+#count{min-width:18px;height:18px;font-size:11px}
+nav{gap:5px}
+.hero{display:block;margin:16px auto 24px}
+#poster{height:clamp(188px,28vh,340px);max-height:68vw;object-position:center 47%}
+.hero article{margin-top:18px}
+.mono{font-size:12px}
+#spot{height:11px;width:11px}
+.tag{gap:7px}
+#name,#name[data-show]{font-size:clamp(42px,13.7vw,76px);margin:9px 0 7px -.04em}
+#desc{font-size:15.5px;line-height:1.35;max-width:none}
+.info{margin:16px 0 18px;gap:14px}
+.pair{font-size:15px;gap:6px}
+.pair+.pair{padding-left:14px}
+#toggle{width:100%;height:47px;font-size:16px;padding:0 20px}
+.heading{margin-bottom:11px;gap:7px}
+.heading:after{margin:0 4px}
+h2{font-size:24px}
+.round{height:32px;width:32px;font-size:14px}
+.options{gap:7px}
+.option{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:5px 5px 10px;min-width:0}
+#name[data-show="2"]{font-size:min(10.6vw,60px)}
+#opt2 .title{font-size:clamp(12px,3.63vw,21px)}
+.option img{display:block;width:100%;height:clamp(48px,7.3vh,90px);margin-bottom:8px}
+.option .time,.option .title{display:block;margin-left:3px;white-space:nowrap}
+.option .time{font-size:clamp(11px,3.12vw,14px)}
+.option .title{font-size:clamp(14px,4.25vw,23px);margin-top:3px}
+.saved{background:var(--paper);color:var(--ink);padding:3px;width:20px;height:20px;top:8px;right:8px;border-radius:3px}
+.planned{gap:11px;padding:14px 0}
+.planned img{width:64px;height:76px}
+.planned .title{font-size:21px}
+.planned .time{font-size:12px;display:block;max-width:110px}
+.planned .ghost{font-size:13px;padding:0 12px;height:36px}
+dialog{padding:23px}
+}
+@media(max-width:366px){
+.tab{padding:0 9px}
+.wrap{width:calc(100% - 26px)}
+.option{padding:4px 4px 8px}
+.option .time,.option .title{margin-left:1px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<div class="word"><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><defs><path id="ray" d="M-7 -49H7V49H-7Z"/></defs><use href="#ray"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(150)"/></svg>OFFSET</div>
+<div class="sub">Independent Graphic<br>Arts Festival</div>
+</div>
+<nav aria-label="Festival">
+<button id="explore" class="tab" aria-pressed="true">Explore</button>
+<button id="plan" class="tab" aria-pressed="false">My plan <span id="count">0</span></button>
+</nav>
+</header>
+<main>
+<section id="festival" aria-label="Explore shows">
+<div class="hero">
+<img id="poster" alt="">
+<article>
+<div class="meta mono"><span class="tag"><span id="spot"></span><span id="kind"></span></span><span id="number"></span></div>
+<h1 id="name"></h1>
+<p id="desc"></p>
+<div class="info">
+<span class="pair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M12 6v6l4 2"/></svg><span id="hours"></span></span>
+<span class="pair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span id="place"></span></span>
+</div>
+<button id="toggle" class="pill"></button>
+</article>
+</div>
+<div class="heading"><h2>Saturday lineup</h2>
+<button class="round" id="prev" aria-label="Previous show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button class="round" id="next" aria-label="Next show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+<div class="options" id="options"></div>
+</section>
+<section id="agenda" hidden>
+<div class="mono">Saturday · <span id="minutes">0</span> minutes scheduled</div>
+<h1>My plan</h1>
+<div id="list"></div>
+<div id="empty"><div class="stack" id="stack" aria-hidden="true"></div><h2>Your plan is empty</h2><p>Add a show to start planning your Saturday.</p><button class="pill" id="browse">Explore shows <span aria-hidden="true">→</span></button></div>
+</section>
+</main>
+</div>
+<dialog id="conflict" aria-labelledby="conflictTitle" aria-describedby="reason">
+<div class="mono">Saturday</div>
+<h2 id="conflictTitle">Time conflict</h2>
+<p id="reason"></p>
+<div class="actions"><button class="pill" id="replace">Replace show</button><button id="cancel" class="ghost">Cancel</button></div>
+</dialog>
+<div id="status" class="sr" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const shows=[
+ {title:'Ink Drift',kind:'Live silkscreen',venue:'Mill Hall',time:'14:00–15:00',color:'#ff4823',desc:'Watch waves of ink roll across the screen as each new layer shifts the print beneath it.',alt:'A vermilion sun caught in sweeping black ribbons of ink on grainy paper.'},
+ {title:'Fold/Unfold',kind:'Kinetic paper',venue:'Loft',time:'14:30–15:30',color:'#8660e8',desc:'Giant sheets of pleated paper open and close in a slow dance of light and shadow.',alt:'Sharp lime paper pleats fan out against a lavender ground.'},
+ {title:'Night Index / Electric Archive',kind:'Light installation',venue:'Yard',time:'15:00–16:00',color:'#284eff',desc:'Step between luminous arcs of blue light that pulse and shift as you walk through the Yard.',alt:'Electric blue halos and pale luminous arcs against midnight black.'}
+];
+function printArt(i){
+ const canvas=document.createElement('canvas');
+ canvas.width=1400;canvas.height=1092;
+ const c=canvas.getContext('2d',{willReadFrequently:true});
+ c.scale(1.4,1.4);
+ const fill=color=>c.fillStyle=color;
+ fill(['#eae6d8','#b69af6','#080819'][i]);c.fillRect(0,0,1000,780);
+ if(i===0){
+  fill('#ff4318');c.beginPath();c.arc(623,367,311,0,Math.PI*2);c.fill();
+  const curve=t=>[-110,154+715*t,220+60*t,-80+1200*t,138+254*t,593-281*t,504+264*t,436+192*t,841+98*t,279+665*t,860+148*t,-8+820*t,1130,133+645*t];
+  fill('#141411');
+  for(let k=0;k<23;k++){
+   const a=curve(k/22),b=curve((k+.5+.2*Math.cos(k*.31))/22);
+   c.beginPath();c.moveTo(a[0],a[1]);c.bezierCurveTo(...a.slice(2,8));c.bezierCurveTo(...a.slice(8));c.lineTo(b[12],b[13]);c.bezierCurveTo(b[10],b[11],b[8],b[9],b[6],b[7]);c.bezierCurveTo(b[4],b[5],b[2],b[3],b[0],b[1]);c.fill();
+  }
+ }else if(i===1){
+  c.translate(490,392);c.rotate(-.31);
+  for(let j=-6;j<7;j++){
+   const x=j*107,y=-270+115*Math.sin(j*.58),z=258+130*Math.sin(j*.58+1.5);
+   const fold=(points,left,right,a,b)=>{
+    const g=c.createLinearGradient(a,0,b,0);g.addColorStop(0,left);g.addColorStop(1,right);
+    fill(g);c.beginPath();points.forEach(p=>c.lineTo(...p));c.closePath();c.fill();
+   };
+   const yn=-270+115*Math.sin((j+1)*.58),zn=258+130*Math.sin((j+1)*.58+1.5);
+   fold([[x,y],[x+63,y-100],[x+63,z-92],[x,z]],'#bbc52b','#faff89',x,x+63);
+   fold([[x+63,y-100],[x+108,yn],[x+108,zn],[x+63,z-92]],'#818828','#141510',x+63,x+108);
+  }
+ }else{
+  c.translate(500,390);c.rotate(-.56);c.globalCompositeOperation='lighter';
+  for(let j=-2;j<=2;j++){
+   c.save();c.translate(j*147,0);c.scale(.51,1.08);
+   const glow=c.createRadialGradient(0,0,0,0,0,344);
+   [[0,'#000010'],[.58,'#010520'],[.78,'#041164'],[.85,'#0b29db'],[.88,'#4275ff'],[.893,'#aaffff'],[.905,'#142fff'],[.95,'#010e77'],[1,'#000000']].forEach(([p,color])=>glow.addColorStop(p,color));
+   fill(glow);c.fillRect(-350,-350,700,700);c.restore();
+  }
+ }
+ const pixels=c.getImageData(0,0,canvas.width,canvas.height),data=pixels.data,src=data.slice();
+ let seed=2345;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ for(let j=0;j<data.length;j+=4){
+  const k=i===0?Math.max(0,Math.min(data.length-4,j+4*(Math.round(rand()*2-1)+1400*Math.round(rand()*2-1)))):j;
+  const grain=(rand()+rand()-1)*(i===2?29:34)+(rand()<.016?(rand()-.35)*132:0);
+  for(let n=0;n<3;n++)data[j+n]=src[k+n]+grain;
+ }
+ c.putImageData(pixels,0,0);
+ return canvas.toDataURL('image/jpeg',.93);
+}
+const times=shows.map(s=>s.time.split('–').map(t=>{
+ const [hours,minutes]=t.split(':').map(Number);
+ return hours*60+minutes;
+}));
+function overlaps(a,b){return times[a][0]<times[b][1] && times[b][0]<times[a][1]}
+let current=0,planned=new Set(),inPlan=false,other;
+try{
+ const saved=JSON.parse(localStorage.getItem('offset.saturday')||'[]');
+ if(Array.isArray(saved))shows.forEach((_,i)=>{
+  if(saved.includes(i)&&![...planned].some(j=>overlaps(i,j)))planned.add(i);
+ });
+}catch{}
+shows.forEach((s,i)=>{
+ s.art=printArt(i);
+ const b=document.createElement('button');b.id='opt'+i;b.className='option';
+ b.innerHTML='<img alt=""><span><span class="time">'+s.time+'</span><span class="title">'+s.title+'</span></span><svg class="saved" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg>';
+ b.firstChild.src=s.art;b.onclick=()=>select(i);
+ $('options').append(b);$('stack').append(b.firstChild.cloneNode());
+});
+function select(i){
+ current=(i+3)%3;
+ const s=shows[current];
+ $('name').textContent=s.title;$('name').dataset.show=current;
+ $('poster').src=s.art;$('poster').alt=s.alt;$('kind').textContent=s.kind;
+ $('number').textContent='0'+(current+1)+' / 03';$('spot').style.background=s.color;
+ $('desc').textContent=s.desc;$('hours').textContent=s.time;$('place').textContent=s.venue;
+ $('status').textContent=s.title+', '+s.kind+', '+s.time+', '+s.venue;
+ render();
+}
+function render(){
+ $('count').textContent=planned.size;
+ $('minutes').textContent=[...planned].reduce((total,i)=>total+times[i][1]-times[i][0],0);
+ const added=planned.has(current);
+ $('toggle').setAttribute('aria-pressed',added);
+ $('toggle').innerHTML=(added?'Remove from plan':'Add to plan')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16'+(added?'':'M12 4v16')+'"/></svg>';
+ $('empty').hidden=planned.size>0;$('list').replaceChildren();
+ shows.forEach((s,i)=>{
+  const b=$('opt'+i);
+  b.setAttribute('aria-pressed',i===current);b.setAttribute('aria-label',s.title+', '+s.time+(planned.has(i)?', in plan':''));
+  b.lastChild.style.display=planned.has(i)?'block':'none';
+  if(!planned.has(i))return;
+  const row=document.createElement('div');row.className='planned';
+  row.innerHTML='<img alt=""><button><span class="time">'+s.time+' · '+s.venue+'</span><span class="title">'+s.title+'</span></button><button class="ghost" aria-label="Remove '+s.title+' from plan">Remove</button>';
+  row.firstChild.src=s.art;
+  row.children[1].onclick=()=>{select(i);view(false);$('toggle').focus()};
+  row.lastChild.onclick=()=>{remove(i);(planned.size?$('list').querySelector('.ghost'):$('browse')).focus()};
+  $('list').append(row);
+ });
+}
+function update(message){
+ try{localStorage.setItem('offset.saturday',JSON.stringify([...planned]))}catch{}
+ render();$('status').textContent=message;
+}
+function remove(i){planned.delete(i);update(shows[i].title+' removed from plan.')}
+function view(plan){
+ inPlan=plan;$('festival').hidden=plan;$('agenda').hidden=!plan;
+ $('explore').setAttribute('aria-pressed',!plan);$('plan').setAttribute('aria-pressed',plan);
+}
+$('explore').onclick=()=>view(false);$('plan').onclick=()=>view(true);
+$('browse').onclick=()=>{view(false);$('toggle').focus()};
+$('next').onclick=()=>select(current+1);$('prev').onclick=()=>select(current-1);
+$('toggle').onclick=()=>{
+ if(planned.has(current))return remove(current);
+ const s=shows[current];
+ other=[...planned].filter(i=>overlaps(i,current));
+ if(other.length){
+  const conflicts=other.map(i=>shows[i].title+' ('+shows[i].time+')').join(' and ');
+  $('reason').textContent=s.title+' ('+s.time+') overlaps with '+conflicts+'. Replacing will remove '+(other.length===1?'the scheduled show':'both scheduled shows')+' from your plan.';
+  $('replace').textContent=other.length===1?'Replace show':'Replace both shows';
+  $('conflict').showModal();return;
+ }
+ planned.add(current);update(s.title+' added to plan.');
+};
+$('cancel').onclick=()=>$('conflict').close();
+$('replace').onclick=()=>{
+ other.forEach(i=>planned.delete(i));planned.add(current);$('conflict').close();
+ update(other.map(i=>shows[i].title).join(' and ')+' replaced with '+shows[current].title+'.');
+};
+select(0);
+</script>
+</body>
+</html>

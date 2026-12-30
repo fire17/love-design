@@ -1,0 +1,22 @@
+{
+  "kind": "queue",
+  "name": "Dewpoint",
+  "section": "Conservatory · Morning rounds",
+  "title": "Check humidity",
+  "action": "Resolve",
+  "finish": "Morning checks complete. Recheck humidity on the next round.",
+  "unit": "checks",
+  "min": 1,
+  "max": 9,
+  "count": 4,
+  "selected": 0,
+  "motif": "tide",
+  "palette": "forest",
+  "rows": [
+    ["Orchid wall", "East gallery", "63% RH", 0, "Start misting to reach 75% RH.", "A14B83"],
+    ["Cactus bench", "Roof house", "61% RH", 0, "Open vents to reach 40% RH.", "C46332"],
+    ["Fern grotto", "Lower walk", "72% RH", 0, "Start misting to reach 80% RH.", "348367"],
+    ["South American cloud forest canopy", "West suspension bridge", "68% RH", 0, "Start misting to reach 88% RH.", "357B99"]
+  ],
+  "targets": [[63, 75, "% RH"], [61, 40, "% RH"], [72, 80, "% RH"], [68, 88, "% RH"]]
+}

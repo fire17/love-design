@@ -1,0 +1,21 @@
+{
+  "kind": "configure",
+  "name": "Fieldnote",
+  "section": "Custom art prints",
+  "title": "Build your edition",
+  "action": "Add to cart",
+  "finish": "Added to cart. Undo to edit your edition.",
+  "unit": "prints",
+  "min": 1,
+  "max": 12,
+  "count": 3,
+  "selected": 1,
+  "motif": "terrain",
+  "palette": "forest",
+  "rows": [
+    ["Natural", "Warm matte", "180 gsm", 6, "An ivory base warms the highlights.", "AE603C"],
+    ["Cotton", "Soft matte", "300 gsm", 9, "Fine grain gives the hills a velvety texture.", "24604F"],
+    ["Pearl", "Satin sheen", "250 gsm", 8, "A subtle sheen catches light along the ridges.", "526C96"],
+    ["Studio release proof", "Smooth matte", "350 gsm", 11, "A smooth, heavy sheet for checking fine detail.", "68485D"]
+  ]
+}

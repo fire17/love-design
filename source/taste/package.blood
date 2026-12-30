@@ -1,0 +1,6 @@
+Package {
+    name: "taste"
+    src: "."
+    caps: []
+    ffi: Ffi { symbols: ["space_score", "fit_score", "adjust", "accept_change", "pick_score", "stage_for", "preference_for", "advice", "learn_weight"] }
+}

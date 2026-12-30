@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Love Design · חדר השיפוט</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f5f4ed;--dim:#b1b3b4;--line:#3b3e40;--bright:#cdfd72;--ink:#141516;--pad:clamp(18px,3.25vw,88px)}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.45 "Arial Hebrew",Arial,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button,a,select,summary{cursor:pointer}
+button,a{transition:background-color .2s,color .2s,border-color .2s}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{border:0;background:none;padding:0}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+nav,.line,.flex,.toolbar,.choice,.vote,.counter,.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.line,.toolbar,.vote,.top{justify-content:space-between}
+nav{padding:19px var(--pad);border-bottom:1px solid var(--line)}
+nav a,footer a{color:var(--dim);font-size:14px;text-decoration:none}
+nav .flex{gap:24px}
+nav a:hover,footer a:hover,.quiet:hover:not(:disabled){color:var(--bright)}
+.brand{display:flex;gap:9px;align-items:center;font:bold 20px/1 Arial;letter-spacing:-.8px}
+.brand b{color:var(--dim);font:500 13px/1 Menlo,monospace;letter-spacing:0;border-left:1px solid var(--line);padding-left:12px;margin-left:6px}
+.brand svg{width:32px;height:30px;color:var(--bright)}
+main{padding:0 var(--pad);max-width:2200px;margin:auto}
+.top{padding:26px 0 22px;align-items:end}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(42px,5.1vw,90px)/1 'Helvetica Neue',Arial;letter-spacing:-.062em;text-align:right}
+p{color:var(--dim);max-width:72ch}
+.headline p{margin-top:10px;font-size:16px}
+select,.quiet,.opt,.save,.select{padding:9px 15px;border:1px solid #545759;border-radius:30px;min-height:42px}
+select{background:var(--ink);padding-left:24px}label{display:block}
+.micro,.serial{font:500 12px/1.3 Menlo,monospace;letter-spacing:.04em;color:var(--dim)}
+.serial{display:inline-block;color:var(--bright);margin:0 0 9px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.counter button{min-width:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);font-size:22px}
+.group{display:inline-flex;align-items:center;background:#292b2d;border-radius:30px;padding:4px}
+.group button{min-height:34px;padding:4px 15px;border-radius:24px;font-size:14px;white-space:nowrap}
+.group [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.toolbar{border-block:1px solid var(--line);padding:11px 0}
+.counter button:hover,.group button:hover:not([aria-pressed=true]),.opt:hover,.select:hover{background:#43474b}
+section{padding:24px 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,42px);direction:ltr;padding-top:18px}
+.duo.solo{display:block}
+figure{margin:0;min-width:0;direction:rtl}
+figure[hidden],section[hidden],[hidden]{display:none!important}
+.side{display:flex;align-items:center;gap:12px;direction:ltr;justify-content:space-between;padding-bottom:12px}
+.side b{font:600 20px Arial}.side .big{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:14px;min-height:30px}
+.side .big:hover{color:var(--bright)}
+.shot{display:grid;width:100%;position:relative;place-items:center;background:repeating-linear-gradient(-45deg,#202225,#202225 1px,#1a1c1d 1px,#1a1c1d 7px);cursor:zoom-in;overflow:hidden;border-radius:4px}
+.shot img{display:block;width:100%;height:100%;object-fit:contain;max-height:72svh}
+.duo.solo .shot{cursor:zoom-out}
+.duo.solo .shot img{max-height:none;width:auto;max-width:100%;height:auto}
+.duo.narrow:not(.solo) .shot img{height:min(70svh,820px)}
+.shot:after{content:"";position:absolute;inset:0;border:3px solid transparent;pointer-events:none;border-radius:inherit}
+figure.chosen .shot:after{border-color:var(--bright)}
+figure.chosen .side b{color:var(--bright)}
+figcaption{padding:16px 0 0;display:flex;direction:ltr;align-items:center;gap:16px;justify-content:space-between}
+.select{white-space:nowrap;direction:rtl;display:flex;gap:6px;align-items:center;justify-content:center;min-width:132px;font-weight:600}
+.select[aria-pressed=true],.opt[aria-pressed=true],.save{background:var(--bright);color:#12200c;border-color:var(--bright)}
+.select[aria-pressed=true]:before,.opt[aria-pressed=true]:before{content:"✓"}
+figcaption label{display:flex;align-items:center;gap:12px;justify-content:end;flex:1}
+input[type=range]{accent-color:var(--bright);width:min(100%,205px);min-width:60px;min-height:36px}
+output{font:600 16px Menlo,monospace;white-space:nowrap}output small{font-size:12px;color:var(--dim);font-weight:400}
+.opt{display:inline-flex;gap:9px;align-items:center}.save{min-width:160px;padding-inline:22px;font-weight:600}
+.save:hover{background:#e4ffae}.quiet{font-size:14px}
+.vote{gap:14px;padding:18px 0 22px;border-block:1px solid var(--line)}
+.note{flex:1;min-width:160px;border:0;border-bottom:1px solid #64686b;background:transparent;padding:10px 0;border-radius:0}.note::placeholder{color:var(--dim)}
+.hint{padding:7px 0 13px;color:var(--dim);font-size:14px}
+#status{font-size:15px;color:var(--bright);padding-top:12px;min-height:34px}
+#results{padding:24px 0;scroll-margin-top:20px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.03em}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:18px 0}
+td,th{padding:11px 2px;text-align:right;border-bottom:1px solid var(--line)}
+td{font:500 16px Menlo,monospace;direction:ltr;text-align:center}
+tbody th{color:var(--dim);font-weight:400}
+thead th:not(:first-child){text-align:center;color:var(--bright)}
+#results p{margin:12px 0}
+#results a{margin:8px 0;display:inline-block}
+details{padding:22px 0;border-top:1px solid var(--line)}
+summary{font-weight:600;font-size:20px}
+details p{margin:16px 0}
+#log{max-height:390px;overflow:auto}#log div{border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}
+footer{padding:24px 0 38px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+@media(max-width:930px){.top{gap:18px}.toolbar{gap:7px}.group button{padding:5px 11px}.duo{gap:14px}figcaption{flex-direction:column;gap:4px}.select{width:100%;min-width:0}.save{min-width:125px}}
+@media(max-width:700px){nav .flex{gap:15px}.brand{font-size:18px}.brand b{display:none}.top{padding-block:20px}.controls{gap:8px}.toolbar{justify-content:start}.counter{gap:8px}.micro{font-size:11px}nav a{font-size:13px}select{font-size:14px}.vote{gap:10px}.note{flex-basis:65%}.vote .flex{justify-content:space-between;width:100%}.hint{font-size:13px}.side{gap:5px}.side .big{font-size:12px;gap:5px}figcaption{padding-top:11px}figcaption label{width:100%;gap:7px}output{font-size:14px}.duo.narrow:not(.solo) .shot img{height:42svh}table,td{font-size:14px}.duo.solo figcaption label{justify-content:center}.quiet{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<nav dir=ltr><div class=brand><svg viewBox="0 0 36 32" fill="currentColor" aria-hidden="true"><path d="M1 2h10v14l7 6 7-6V2h10v17L18 32 1 19z"/><path d="M14 0h8v12l-4 4-4-4z"/></svg>Love Design <b>ARENA</b></div><div class=flex><a href="Expeditions.html">Field Atlas</a><a href="Studio.html">הסטודיו</a></div></nav>
+<main>
+<div class=top>
+<div class=headline><span class=serial dir=ltr id=platform></span><h1 dir=ltr id=name></h1><p id=task></p></div>
+<div class=controls>
+<select aria-label="בחירת מוצר" id=product></select>
+<div id=round class=group><button data-v=0>ניסיון ראשון</button><button data-v=1>אחרי שינוי</button></div>
+</div>
+</div>
+<div class=toolbar>
+<div id=frame class=group><button data-v=0>פתיחה</button><button data-v=1 id=change>בחירה</button><button data-v=2>תוצאה</button></div>
+<div class=group id=layout dir=ltr><button data-v=1>A</button><button data-v=0>יחד</button><button data-v=2>B</button></div>
+<div class=counter dir=ltr><button id=prev aria-label="הזוג הקודם">←</button><span id=index class=micro></span><button id=next aria-label="הזוג הבא">→</button></div>
+</div>
+<section class=duo aria-label="השוואת צילומי מסך" id=pair></section>
+<p class=hint>לחיצה על צילום מגדילה אותו. השוו את שלושת המצבים, דרגו כל צד בין 1 ל־10 ובחרו גרסה או תיקו.</p>
+<div class=vote><button class=opt id=tie>תיקו</button><input class=note id=why maxlength=160 placeholder="מה הכריע את הבחירה?" aria-label="סיבה לבחירה"><div class=flex><button id=reveal class=quiet>חשיפת התוצאות</button><button class=save id=save>שמירת ההצבעה</button></div></div>
+<div id=status role=status></div>
+<section id=results hidden>
+<div class=line><h2>מאחורי המסכים</h2><button class=quiet id=advance>לזוג הבא ←</button></div>
+<table><thead><tr><th>מדד</th><th id=ha></th><th id=hb></th></tr></thead><tbody id=rows></tbody></table>
+<p id=scope></p><p id=repair></p>
+<p>הציון החזותי משקלל שלושה שופטי AI לפי בהירות, איכות חזותית ומקוריות, ניצול השטח והיכולת לצפות מה תעשה כל פעולה. הזמנים מתייחסים לכתיבה בלבד. בניית המנוע, בדיקות ותיקונים ידניים מחוץ למדידה.</p>
+<div class=flex id=examples></div>
+</section>
+<details id=journal>
+<summary id=summary></summary>
+<p id=privacy></p>
+<div class=flex><button class=quiet id=undo>ביטול ההצבעה האחרונה</button><button class=quiet id=download>ייצוא JSON</button></div>
+<div id=log></div>
+</details>
+<footer><span class=micro dir=ltr>LOVE DESIGN &nbsp; / &nbsp; 12 PAIRS</span><a href="bench/round2/Results.md">לשיטת המדידה ולדוח המלא ↗</a></footer>
+</main>
+<script>
+const data={"a0":{"X":["c",9.17,124,68871,18057,8723],"Y":["t",9.08,8,53085,1994,543]},"a1":{"X":["t",9.17,13,108845,3251,934],"Y":["c",8.83,139,149640,20605,9762]},"b0":{"X":["c",8.75,87,63918,13070,6227],"Y":["t",8.75,9,53150,2014,535]},"b1":{"X":["t",8.75,14,109031,3307,944],"Y":["c",8.75,111,138698,17072,7974]},"c0":{"X":["t",8.83,7,53407,2125,515],"Y":["c",8.75,109,67079,16179,7739]},"c1":{"X":["c",8.58,135,146778,20334,9551],"Y":["t",8.92,14,109750,3512,961]},"d0":{"X":["t",8.92,26,56205,4878,1866],"Y":["c",9.33,120,94904,18152,8727]},"d1":{"X":["c",9.25,156,210889,26822,11269],"Y":["t",8.5,36,117264,6741,2533]},"e0":{"X":["t",8.75,107,84648,15629,7305],"Y":["c",8.67,107,66592,15796,7612]},"e1":{"X":["c",8.92,123,144030,18443,8735],"Y":["t",8.5,122,188186,17942,8214]},"f0":{"X":["c",9.25,103,87677,15177,7285],"Y":["t",8.58,101,66211,15220,7266]},"f1":{"X":["t",7.83,122,143963,18800,8799],"Y":["c",9.17,126,165419,18968,8917]}};
+const cases={e:['OFFSET','איזה מסך עוזר להרכיב יום בפסטיבל בלי חפיפות?'],f:['Nocturne','איפה קל יותר לזהות קבוצת כוכבים ולשמור אותה לתצפית?'],c:['Dewpoint','איפה ברור יותר מה צריך לתקן בחממה וכמה חסר ליעד?'],d:['Windward','איזה מסך עוזר לבחור עפיפון ולוודא את המחיר הסופי?'],a:['Fieldnote','איפה רואים טוב יותר את השפעת הנייר והכמות על ההדפס?'],b:['Soundcheck','איפה קל יותר לזהות את התקלה הדחופה ולטפל בה?']}
+const order=Object.keys(cases).flatMap(k=>[k+'0',k+'1'])
+const $=x=>document.getElementById(x), label=i=>i?'B':'A'
+function node(tag,txt,cl){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cl)n.className=cl;return n}
+function press(b,v){b.setAttribute('aria-pressed',String(v))}
+function group(id,v){for(const b of $(id).children)press(b,+b.dataset.v===v)}
+function button(t,f,c){const b=node('button',t,c);b.onclick=f;return b}
+function status(t){$('status').textContent=t}
+let current=0,stage=0,mode=0,chosen=null,sides,opened=false,recorded=false,seen=new Set(),visited=[],journal=[],persist=true
+const key='love.arena.2',panes=[]
+try{const a=JSON.parse(localStorage.getItem(key+'.seen')||'[]');if(Array.isArray(a))seen=new Set(a.filter(k=>order.includes(k)))}catch{persist=false}
+try{let j=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(j))journal=j.filter(x=>x&&typeof x==='object'&&order.includes(x.case)&&typeof x.reason==='string'&&typeof x.date==='string'&&['t','c','tie'].includes(x.winner)&&Array.isArray(x.scores)&&x.scores.length===2&&x.scores.every(n=>Number.isInteger(n)&&n>=1&&n<=10)).slice(-100)}catch{persist=false}
+function logs(write=false){
+ if(write)try{localStorage.setItem(key,JSON.stringify(journal));persist=true}catch{persist=false}
+ $('privacy').textContent=(persist?'עד 100 הצבעות ורשימת הזוגות שנחשפו נשמרות בדפדפן זה בלבד.':'האחסון חסום. ההצבעות זמינות בזיכרון החלון בלבד.')+' ייצאו את ההצבעות לפני סגירת חלון זמני.'
+ $('summary').textContent='יומן אישי · '+journal.length
+ $('undo').disabled=$('download').disabled=!journal.length
+ $('log').replaceChildren(...journal.slice().reverse().map(x=>node('div',[x.date.slice(0,10),cases[x.case[0]][0],x.case[1]==='0'?'ראשון':'שינוי',x.winner==='tie'?'תיקו':x.winner==='c'?'בסיס':'Love','A '+x.scores[0]+' · B '+x.scores[1],x.blind?'עיוור':'לאחר חשיפה',x.reason].filter(Boolean).join(' · '))))
+}
+for(const [k,x] of Object.entries(cases)){let o=node('option',x[0]);o.value=k;$('product').append(o)}
+for(let j=0;j<2;j++){
+ let f=node('figure'),head=node('div',undefined,'side'),letter=label(j)
+ const zoom=()=>{mode=mode===j+1?0:j+1;render()}
+ const big=button('',zoom,'big'),pic=button(undefined,zoom,'shot'),img=node('img'),caption=node('figcaption'),vote=button('בחירה ב־'+letter,()=>choose(j),'select'),score=node('input'),value=node('output'),scale=node('label')
+ pic.setAttribute('aria-label','הגדלה או חזרה מהצילום '+letter)
+ score.type='range';score.min='1';score.max='10';score.setAttribute('aria-label','דירוג '+letter)
+ score.oninput=()=>{value.replaceChildren(String(score.value),node('small',' /10'))}
+ scale.append(score,value);caption.append(vote,scale);pic.append(img);head.append(node('b',letter),big);f.append(head,pic,caption);$('pair').append(f);panes.push({f,pic,img,big,vote,score})
+}
+function choose(j){
+ if(recorded)return
+ chosen=j
+ for(let i=0;i<2;i++){press(panes[i].vote,i===j);panes[i].f.classList.toggle('chosen',i===j)}
+ press($('tie'),j===2)
+}
+function render(){
+ let code=order[current],k=code[0],web='ace'.includes(k),narrow=web&&stage===1
+ $('index').textContent=String(current+1).padStart(2,'0')+' / 12'
+ $('product').value=k;$('platform').textContent=(web?'WEB':'MAC')+'   /   '+(code[1]==='1'?'REVISION 01':'FIRST PASS')
+ $('name').textContent=cases[k][0];$('task').textContent=cases[k][1]
+ $('change').textContent=web?'בחירה בנייד':'בחירה'
+ group('round',+code[1]);group('layout',mode);group('frame',stage)
+ $('pair').className='duo'+(mode?' solo':'')+(narrow?' narrow':'')
+ for(let j=0;j<2;j++){
+  let p=panes[j];p.f.hidden=!!mode&&mode!==j+1
+  p.img.src='bench/round2/frames/'+code+sides[j]+stage+'.jpg'
+  p.img.alt=cases[k][0]+' · '+label(j)+' · '+$('frame').children[stage].textContent
+  p.big.textContent=mode?'חזרה לצמד ↙':'הגדלה ↗'
+ }
+ for(let j=0;j<2;j++)if(!panes[j].f.hidden)visited[stage*2+j]=true
+}
+function go(idx,scroll=true){
+ current=(idx+order.length)%order.length;mode=0;stage=0;visited=[]
+ opened=false;recorded=false;$('results').hidden=true;$('reveal').disabled=false;$('save').disabled=false;$('tie').disabled=false
+ $('why').disabled=false;$('why').value='';sides=crypto.getRandomValues(new Uint8Array(1))[0]%2?'XY':'YX'
+ for(let p of panes){p.score.disabled=p.vote.disabled=false;p.score.value=5;p.score.oninput()}
+ choose(null);render();status(seen.has(order[current])?'זהות הגרסאות בזוג הזה נחשפה בעבר. הצבעה תסומן כגלויה.':'')
+ if(scroll)window.scrollTo(0,0)
+}
+function navigation(delta){go(current+delta)}
+$('next').onclick=$('advance').onclick=()=>navigation(1);$('prev').onclick=()=>navigation(-1)
+$('product').onchange=e=>go(order.indexOf(e.target.value+order[current][1]))
+function events(id,cb){for(let b of $(id).children)b.onclick=()=>cb(+b.dataset.v)}
+events('round',v=>{if(v!==current%2)go(current-current%2+v)})
+events('layout',v=>{mode=v;render()});events('frame',v=>{stage=v;render()})
+$('tie').onclick=()=>choose(2)
+function arm(j){return data[order[current]][sides[j]]}
+function reveal(){
+ let id=order[current],guided='ef'.includes(id[0]),rev=id[1]==='1'
+ seen.add(id);try{localStorage.setItem(key+'.seen',JSON.stringify([...seen]))}catch{persist=false};opened=true;$('results').hidden=false;$('reveal').disabled=true
+ const title=j=>label(j)+' · '+(arm(j)[0]==='c'?'בסיס':guided?'הנחיות Love':'מנוע Love')
+ $('ha').textContent=title(0);$('hb').textContent=title(1)
+ $('rows').replaceChildren()
+ const names=['ציון חזותי מתוך 10','שניות כתיבה','כל הטוקנים','קלט ללא מטמון ופלט','טוקני פלט']
+ names.forEach((s,i)=>{let tr=node('tr');tr.append(node('th',s));for(let j=0;j<2;j++)tr.append(node('td',i?arm(j)[i+1].toLocaleString('en-US'):arm(j)[1].toFixed(2)));$('rows').append(tr)})
+ $('scope').textContent=(guided?'שתי הגרסאות נכתבו מאפס. צד Love קיבל הנחיות לכיוון אמנותי.':'צד Love השתמש במנוע מקומי שנבנה בהיכרות עם הבריפים.')+(rev?' הזמן והטוקנים כוללים את הניסיון הראשון והשינוי יחד.':' המספרים מתייחסים לניסיון הראשון.')
+ $('repair').textContent=({d0:'גרסת הבסיס נזקקה לתיקון הידור לפני הצילום.',d1:'מגבלת אורך הטקסט במנוע הורחבה לפני הצילום.',e1:'שתי הגרסאות נכשלו בהחלפת שני מופעים מתנגשים יחד. הצילומים מציגים את הניסוי המקורי. הקישורים מובילים לגרסאות המתוקנות.'})[id]||''
+ $('examples').replaceChildren()
+ if(id==='e1')for(let j=0;j<2;j++){let a=node('a','פתיחת '+label(j)+' אחרי תיקון ↗');a.href='Examples/Offset-'+(arm(j)[0]==='c'?'A':'B')+'.html';a.target='_blank';a.rel='noopener';$('examples').append(a)}
+ $('results').scrollIntoView({block:'nearest'})
+}
+$('reveal').onclick=()=>{status('הזהויות נחשפו. ההצבעה תסומן כגלויה.');reveal()}
+$('save').onclick=()=>{
+ if(recorded)return
+ if(chosen===null){status('בחרו את A או B, או סמנו תיקו.');return}
+ let code=order[current],blind=!seen.has(code)&&!journal.some(v=>v.case===code)
+ journal.push({case:code,date:new Date().toISOString(),source:'human',winner:chosen===2?'tie':arm(chosen)[0],order:[arm(0)[0],arm(1)[0]],scores:panes.map(x=>+x.score.value),reason:$('why').value.trim(),blind,frames:[0,1,2].filter(i=>visited[2*i]&&visited[2*i+1])})
+ journal=journal.slice(-100);logs(true);recorded=true;$('save').disabled=$('tie').disabled=$('why').disabled=true
+ for(let p of panes)p.score.disabled=p.vote.disabled=true
+ status((persist?'הבחירה נשמרה ביומן.':'הבחירה נשמרה בחלון בלבד. כדאי לייצא עכשיו.')+(blind?'':' זו הצבעה לאחר חשיפה.'));reveal()
+}
+$('undo').onclick=()=>{let x=journal.pop();if(!x)return;logs(true);if(x.case===order[current]&&recorded){recorded=false;$('save').disabled=$('tie').disabled=$('why').disabled=false;for(let p of panes)p.score.disabled=p.vote.disabled=false};status('ההצבעה האחרונה בוטלה.')}
+$('download').onclick=()=>{let a=node('a');a.download='love-arena.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(journal)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+go(0,false);logs()
+</script></html>

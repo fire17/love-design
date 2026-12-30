@@ -1,0 +1,182 @@
+namespace taste
+
+@export("stage_for")
+pub fn stage_for(key: i32) -> i32 {
+    if key == 0 { return 0 }
+    if key == 1 { return 3 }
+    if key == 2 { return 3 }
+    if key == 3 { return 2 }
+    if key == 4 { return 1 }
+    if key == 5 { return 0 }
+    if key == 6 { return 2 }
+    if key == 7 { return 3 }
+    if key == 8 { return 1 }
+    if key == 9 { return 1 }
+    if key == 10 { return 1 }
+    if key == 11 { return 1 }
+    if key == 12 { return 2 }
+    if key == 13 { return 2 }
+    if key == 14 { return 2 }
+    if key == 15 { return 1 }
+    if key == 16 { return 2 }
+    if key == 17 { return 1 }
+    if key == 18 { return 1 }
+    if key == 19 { return 1 }
+    if key == 20 { return 1 }
+    if key == 21 { return 3 }
+    if key == 22 { return 2 }
+    if key == 23 { return 2 }
+    if key == 24 { return 2 }
+    if key == 25 { return 1 }
+    if key == 26 { return 2 }
+    -1
+}
+
+@export("preference_for")
+pub fn preference_for(key: i32) -> i32 {
+    if key == 0 { return 0 }
+    if key == 1 { return 3 }
+    if key == 2 { return 3 }
+    if key == 3 { return 1 }
+    if key == 4 { return 0 }
+    if key == 5 { return 0 }
+    if key == 6 { return 1 }
+    if key == 7 { return 3 }
+    if key == 8 { return 3 }
+    if key == 9 { return 2 }
+    if key == 10 { return 0 }
+    if key == 11 { return 0 }
+    if key == 12 { return 1 }
+    if key == 13 { return 1 }
+    if key == 14 { return 1 }
+    if key == 15 { return 3 }
+    if key == 16 { return 1 }
+    if key == 17 { return 3 }
+    if key == 18 { return 2 }
+    if key == 19 { return 2 }
+    if key == 20 { return 2 }
+    if key == 21 { return 3 }
+    if key == 22 { return 1 }
+    if key == 23 { return 1 }
+    if key == 24 { return 1 }
+    if key == 25 { return 2 }
+    if key == 26 { return 1 }
+    -1
+}
+
+@export("pick_score")
+pub fn pick_score(key: i32, mode: i32, den: i32, nov: i32, mov: i32, pref: i32, requested: i32) -> i32 {
+    if mode < 0 || mode > 3 || den < 0 || den > 10 || nov < 0 || nov > 10 || mov < 0 || mov > 10 { return -1 }
+    let extra = if requested == 1 { 7 } else { 0 }
+    if key == 0 {
+        let match_points = if mode == 1 || mode == 2 { 13 } else { 0 }
+        return fit_score(76,delta(den,3),delta(nov,2),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 1 {
+        let match_points = if mode == 0 || mode == 1 || mode == 2 || mode == 3 { 13 } else { 0 }
+        return fit_score(76,delta(den,6),delta(nov,2),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 2 {
+        let match_points = if mode == 0 || mode == 1 { 13 } else { 0 }
+        return fit_score(76,delta(den,7),delta(nov,3),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 3 {
+        let match_points = if mode == 0 || mode == 2 { 13 } else { 0 }
+        return fit_score(76,delta(den,5),delta(nov,2),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 4 {
+        let match_points = if mode == 0 || mode == 1 || mode == 2 { 13 } else { 0 }
+        return fit_score(76,delta(den,6),delta(nov,3),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 5 {
+        let match_points = if mode == 0 || mode == 2 || mode == 3 { 13 } else { 0 }
+        return fit_score(76,delta(den,4),delta(nov,4),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 6 {
+        let match_points = if mode == 1 || mode == 2 || mode == 3 { 13 } else { 0 }
+        return fit_score(76,delta(den,4),delta(nov,8),delta(mov,3),match_points + extra,pref)
+    }
+    if key == 7 {
+        let match_points = if mode == 0 || mode == 1 { 13 } else { 0 }
+        return fit_score(76,delta(den,8),delta(nov,2),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 8 {
+        let match_points = if mode == 0 || mode == 1 { 13 } else { 0 }
+        return fit_score(76,delta(den,5),delta(nov,4),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 9 {
+        let match_points = if mode == 1 || mode == 2 || mode == 3 { 13 } else { 0 }
+        return fit_score(70,delta(den,5),delta(nov,6),delta(mov,3),match_points + extra,pref)
+    }
+    if key == 10 {
+        let match_points = if mode == 0 || mode == 1 { 13 } else { 0 }
+        return fit_score(70,delta(den,7),delta(nov,2),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 11 {
+        let match_points = if mode == 0 { 13 } else { 0 }
+        return fit_score(70,delta(den,8),delta(nov,3),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 12 {
+        let match_points = if mode == 3 { 13 } else { 0 }
+        return fit_score(70,delta(den,4),delta(nov,9),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 13 {
+        let match_points = if mode == 0 { 13 } else { 0 }
+        return fit_score(70,delta(den,8),delta(nov,4),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 14 {
+        let match_points = if mode == 0 || mode == 2 || mode == 3 { 13 } else { 0 }
+        return fit_score(70,delta(den,5),delta(nov,5),delta(mov,3),match_points + extra,pref)
+    }
+    if key == 15 {
+        let match_points = if mode == 0 || mode == 1 || mode == 2 { 13 } else { 0 }
+        return fit_score(70,delta(den,6),delta(nov,5),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 16 {
+        let match_points = if mode == 0 || mode == 2 { 13 } else { 0 }
+        return fit_score(70,delta(den,5),delta(nov,3),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 17 {
+        let match_points = if mode == 0 || mode == 2 { 13 } else { 0 }
+        return fit_score(70,delta(den,6),delta(nov,3),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 18 {
+        let match_points = if mode == 1 || mode == 2 { 13 } else { 0 }
+        return fit_score(70,delta(den,4),delta(nov,5),delta(mov,3),match_points + extra,pref)
+    }
+    if key == 19 {
+        let match_points = if mode == 0 || mode == 3 { 13 } else { 0 }
+        return fit_score(70,delta(den,6),delta(nov,5),delta(mov,3),match_points + extra,pref)
+    }
+    if key == 20 {
+        let match_points = if mode == 0 { 13 } else { 0 }
+        return fit_score(70,delta(den,7),delta(nov,3),delta(mov,1),match_points + extra,pref)
+    }
+    if key == 21 {
+        let match_points = if mode == 0 || mode == 1 { 13 } else { 0 }
+        return fit_score(70,delta(den,6),delta(nov,2),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 22 {
+        let match_points = if mode == 1 || mode == 3 { 13 } else { 0 }
+        return fit_score(66,delta(den,4),delta(nov,6),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 23 {
+        if mov < 3 { return -1 }
+        let match_points = if mode == 1 || mode == 3 { 13 } else { 0 }
+        return fit_score(66,delta(den,4),delta(nov,5),delta(mov,7),match_points + extra,pref)
+    }
+    if key == 24 {
+        let match_points = if mode == 1 || mode == 3 { 13 } else { 0 }
+        return fit_score(66,delta(den,3),delta(nov,8),delta(mov,4),match_points + extra,pref)
+    }
+    if key == 25 {
+        let match_points = if mode == 0 { 13 } else { 0 }
+        return fit_score(66,delta(den,6),delta(nov,4),delta(mov,2),match_points + extra,pref)
+    }
+    if key == 26 {
+        if mov < 5 || mode != 3 { return -1 }
+        let match_points = if mode == 3 { 13 } else { 0 }
+        return fit_score(54,delta(den,2),delta(nov,9),delta(mov,8),match_points + extra,pref)
+    }
+    -1
+}
